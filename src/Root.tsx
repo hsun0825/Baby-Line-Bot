@@ -1,7 +1,9 @@
 import { Composition } from "remotion";
 import { Main, defaultProps, totalFrames, FPS } from "./Main";
+import { BearWalk } from "./BearWalk";
 
 export const RemotionRoot: React.FC = () => (
+  <>
   <Composition
     id="Main"
     component={Main}
@@ -12,4 +14,6 @@ export const RemotionRoot: React.FC = () => (
     defaultProps={defaultProps}
     calculateMetadata={({ props }) => ({ durationInFrames: totalFrames(props) })}
   />
+  <Composition id="BearWalk" component={BearWalk} durationInFrames={10 * FPS} fps={FPS} width={1920} height={1080} />
+  </>
 );

@@ -10,6 +10,7 @@ cd video
 npm install
 npm run studio   # 開啟瀏覽器預覽、即時調整
 npm run render   # 輸出 out/video.mp4
+npm run render:bear  # 小熊森林散步動畫 out/bear.mp4
 npm run still    # 輸出縮圖 out/thumbnail.png（可當 YouTube 縮圖）
 ```
 

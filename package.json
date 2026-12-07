@@ -5,6 +5,7 @@
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render src/index.ts Main out/video.mp4",
+    "render:bear": "remotion render src/index.ts BearWalk out/bear.mp4",
     "still": "remotion still src/index.ts Main out/thumbnail.png --frame=60"
   },
   "dependencies": {
