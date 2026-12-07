@@ -11,6 +11,7 @@ npm run studio   # 開啟瀏覽器預覽、即時調整
 npm run render   # 輸出 out/video.mp4
 npm run render:bear  # 小熊森林散步動畫 out/bear.mp4
 npm run render:baby  # 3 個月嬰兒感官影片（1 分鐘，含音樂）out/baby.mp4
+npm run render:school  # 小熊上學記（1 分鐘故事，含音樂）out/school.mp4
 npm run still    # 輸出縮圖 out/thumbnail.png（可當 YouTube 縮圖）
 ```
 
@@ -24,3 +25,9 @@ npm run still    # 輸出縮圖 out/thumbnail.png（可當 YouTube 縮圖）
 - Remotion 第一次渲染時會自動下載 Chrome Headless Shell；若要用已安裝的瀏覽器，
   設定 `REMOTION_BROWSER=/path/to/chrome` 再執行。
 - Remotion 對個人及小型團隊免費，公司規模較大需購買授權，詳見官網 License 說明。
+
+## 小熊上學記（`src/story/`）
+
+- `characters.tsx`：小熊、小兔子、小鳥、小松鼠
+- `scenery.tsx`：樹、雲、小熊的家、森林學校、樹樁
+- `ForestSchool.tsx`：劇本。`MOVES` 是走路的時段，`CAPTIONS` 是旁白字幕，`FRIENDS` 是每個朋友出場的時間與台詞

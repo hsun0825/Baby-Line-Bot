@@ -3,10 +3,11 @@
   "private": true,
   "description": "用 Remotion 製作 YouTube 影片（1920x1080, 30fps）",
   "scripts": {
-    "studio": "node scripts/lullaby.mjs && remotion studio",
+    "studio": "node scripts/lullaby.mjs && node scripts/walk-song.mjs && remotion studio",
     "render": "remotion render src/index.ts Main out/video.mp4",
     "render:bear": "remotion render src/index.ts BearWalk out/bear.mp4",
     "render:baby": "node scripts/lullaby.mjs && remotion render src/index.ts BabySensory out/baby.mp4",
+    "render:school": "node scripts/walk-song.mjs && remotion render src/index.ts ForestSchool out/school.mp4",
     "still": "remotion still src/index.ts Main out/thumbnail.png --frame=60"
   },
   "dependencies": {
