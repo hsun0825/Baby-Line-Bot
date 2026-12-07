@@ -1,10 +1,12 @@
 // 小熊上學記：小熊從家裡出發，沿路遇到小兔子、小鳥、小松鼠，大家一起走到森林學校
-import { AbsoluteFill, Audio, Easing, interpolate, random, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, random, staticFile, useCurrentFrame } from "remotion";
 import { Bear, Bird, Rabbit, Squirrel, type Anim } from "./characters";
 import { Cloud, House, School, Stump, Tree } from "./scenery";
 
 export const STORY_FPS = 30;
-export const STORY_FRAMES = 60 * STORY_FPS;
+const BODY_FRAMES = 60 * STORY_FPS;
+const INTRO = 4 * STORY_FPS; // 片頭長度
+export const STORY_FRAMES = INTRO + BODY_FRAMES;
 
 const FONT = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "WenQuanYi Zen Hei", sans-serif';
 const sec = (s: number) => Math.round(s * STORY_FPS);
@@ -61,8 +63,8 @@ const moveFactor = (f: number) =>
 
 // 預先算出每一格的鏡頭位置
 const CAM: number[] = [0];
-for (let f = 1; f <= STORY_FRAMES; f++) CAM.push(CAM[f - 1] + SPEED * moveFactor(f - 1));
-const cam = (f: number) => CAM[Math.max(0, Math.min(STORY_FRAMES, f))];
+for (let f = 1; f <= BODY_FRAMES; f++) CAM.push(CAM[f - 1] + SPEED * moveFactor(f - 1));
+const cam = (f: number) => CAM[Math.max(0, Math.min(BODY_FRAMES, f))];
 
 const HOUSE_X = BX; // 世界座標（鏡頭 0 時門在小熊位置）
 const SCHOOL_X = cam(sec(49)) + 1500;
@@ -91,7 +93,7 @@ const bearPose = (f: number): Pose => {
   return {
     x: BX,
     y: interpolate(emerge, [0, 1], [862, PATH_Y]) + extra,
-    s: interpolate(emerge, [0, 1], [0.42, 0.7]),
+    s: interpolate(emerge, [0, 1], [0.42, 0.72]),
     flip: 1,
     opacity: interpolate(f, [sec(1.4), sec(1.8)], [0, 1], clamp),
     anim: {
@@ -196,7 +198,7 @@ const Bubble: React.FC<{ x: number; y: number; text: string; opacity: number }> 
 const fadeWin = (f: number, a: number, b: number) =>
   interpolate(f, [a, a + 8, b - 8, b], [0, 1, 1, 0], clamp);
 
-export const ForestSchool: React.FC = () => {
+const StoryBody: React.FC = () => {
   const f = useCurrentFrame();
   const c = cam(f);
 
@@ -228,7 +230,7 @@ export const ForestSchool: React.FC = () => {
   const door = interpolate(f, [sec(1), sec(1.5), sec(3.6), sec(4.2)], [1, 0.15, 0.15, 1], clamp);
 
   const poses: { id: string; pose: Pose; shadow: number }[] = [
-    { id: "bear", pose: bearPose(f), shadow: 170 },
+    { id: "bear", pose: bearPose(f), shadow: 95 },
     ...FRIENDS.map((fr) => ({ id: fr.id, pose: friendPose(f, fr), shadow: fr.id === "bird" ? 0 : 75 })),
   ].sort((a, b) => a.pose.y - b.pose.y);
 
@@ -240,12 +242,12 @@ export const ForestSchool: React.FC = () => {
     const o1 = fadeWin(f, s0 + 15, s0 + 95);
     if (o1 > 0) bubbles.push({ x: p.x, y: p.y - fr.head * p.s - 20, text: fr.says, o: o1 });
     const o2 = fadeWin(f, s0 + 95, s0 + 170);
-    if (o2 > 0) bubbles.push({ x: bear.x + 40, y: bear.y - 300 * bear.s - 20, text: fr.bearSays, o: o2 });
+    if (o2 > 0) bubbles.push({ x: bear.x + 40, y: bear.y - 390 * bear.s - 20, text: fr.bearSays, o: o2 });
   }
 
   const caption = CAPTIONS.find(([a, b]) => f >= sec(a) && f < sec(b));
   const capO = caption ? fadeWin(f, sec(caption[0]), sec(caption[1])) : 0;
-  const endFade = interpolate(f, [STORY_FRAMES - 30, STORY_FRAMES], [0, 1], clamp);
+  const endFade = interpolate(f, [BODY_FRAMES - 30, BODY_FRAMES], [0, 1], clamp);
 
   return (
     <AbsoluteFill style={{ background: "linear-gradient(#8FD3FF, #E6F7FF 70%)" }}>
@@ -324,6 +326,54 @@ export const ForestSchool: React.FC = () => {
         </AbsoluteFill>
       )}
       <AbsoluteFill style={{ background: "black", opacity: endFade }} />
+    </AbsoluteFill>
+  );
+};
+
+// 片頭 / 縮圖：使用角色設定圖 public/bear-hero.jpg
+export const TitleCard: React.FC<{ zoom?: boolean }> = ({ zoom = true }) => {
+  const f = useCurrentFrame();
+  const z = zoom ? interpolate(f, [0, INTRO], [1, 1.08]) : 1;
+  const t = zoom ? interpolate(f, [10, 35], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) }) : 1;
+  return (
+    <AbsoluteFill style={{ background: "#2A1A10", overflow: "hidden" }}>
+      <Img
+        src={staticFile("bear-hero.jpg")}
+        style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", filter: "blur(40px) brightness(0.7)", transform: "scale(1.2)" }}
+      />
+      <Img
+        src={staticFile("bear-hero.jpg")}
+        style={{ position: "absolute", right: 0, height: "100%", aspectRatio: "1 / 1", transform: `scale(${z})`, transformOrigin: "60% 35%", maskImage: "linear-gradient(to right, transparent, black 25%)" }}
+      />
+      <AbsoluteFill style={{ justifyContent: "center", paddingLeft: "7%" }}>
+        <div style={{ transform: `scale(${t})`, transformOrigin: "left center", opacity: Math.min(1, t * 1.5), fontFamily: FONT }}>
+          <div style={{ fontSize: "11vw", fontWeight: 900, color: "white", lineHeight: 1.1, WebkitTextStroke: "0.9vw #6B4220", paintOrder: "stroke fill", filter: "drop-shadow(0 1vw 1.5vw rgba(0,0,0,0.4))" }}>
+            小熊
+            <br />
+            上學記
+          </div>
+          <div style={{ marginTop: "2vw", display: "inline-block", background: "#B8323A", color: "white", fontSize: "3.2vw", fontWeight: 900, padding: "0.8vw 2.4vw", borderRadius: "3vw" }}>
+            和森林好朋友一起出發！
+          </div>
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+export const ForestSchool: React.FC = () => {
+  const f = useCurrentFrame();
+  const introOut = interpolate(f, [INTRO - 15, INTRO + 5], [1, 0], clamp);
+  return (
+    <AbsoluteFill>
+      <Sequence from={INTRO - 15}>
+        <StoryBody />
+      </Sequence>
+      {introOut > 0 && (
+        <AbsoluteFill style={{ opacity: introOut }}>
+          <TitleCard />
+        </AbsoluteFill>
+      )}
     </AbsoluteFill>
   );
 };

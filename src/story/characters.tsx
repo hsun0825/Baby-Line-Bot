@@ -6,47 +6,79 @@ const blinkOf = (frame: number, offset = 0) => {
   return t > 90 && t < 96 ? 0.1 : 1;
 };
 
+// 小熊：站立兩腳走路，紅圍巾、綠背心、斜背包（依角色設定圖）
 export const Bear: React.FC<Anim> = ({ phase, moving, frame }) => {
-  const swing = Math.sin(phase) * 28 * moving;
-  const bob = -Math.abs(Math.sin(phase)) * 10 * moving;
-  const headTilt = Math.sin(phase * 2) * 2.5 * moving;
+  const swing = Math.sin(phase) * 26 * moving;
+  const bob = -Math.abs(Math.sin(phase)) * 8 * moving;
+  const headTilt = Math.sin(phase * 2) * 2 * moving + Math.sin(frame / 40) * 1.5;
+  const scarf = Math.sin(phase) * 6 * moving + Math.sin(frame / 18) * 2;
   const blink = blinkOf(frame);
-  const fur = "#8B5A2B";
-  const furDark = "#6B4220";
-  const light = "#D9A066";
-  const leg = (x: number, angle: number, color: string) => (
-    <g transform={`rotate(${angle} ${x} 200)`}>
-      <rect x={x - 26} y={185} width={52} height={110} rx={26} fill={color} />
-      <ellipse cx={x + 6} cy={290} rx={30} ry={14} fill={furDark} />
+  const fur = "#A8642F";
+  const furDark = "#844C22";
+  const cream = "#E6B47E";
+  const vest = "#6F8A4C";
+  const leather = "#7A4A22";
+  const limb = (x: number, y: number, w: number, h: number, angle: number, color: string, paw: string) => (
+    <g transform={`rotate(${angle} ${x} ${y})`}>
+      <rect x={x - w / 2} y={y - 10} width={w} height={h} rx={w / 2} fill={color} />
+      <ellipse cx={x + 4} cy={y + h - 16} rx={w / 2 + 4} ry={w / 2 - 4} fill={paw} />
     </g>
   );
   return (
-    <g transform={`translate(-210 ${-304 + bob})`}>
-      {leg(120, -swing, furDark)}
-      {leg(270, swing, furDark)}
-      <circle cx={62} cy={158} r={20} fill={fur} />
-      <ellipse cx={180} cy={180} rx={125} ry={82} fill={fur} />
-      <ellipse cx={195} cy={212} rx={75} ry={38} fill={light} opacity={0.6} />
-      {/* 書包 */}
-      <rect x={130} y={95} width={90} height={80} rx={18} fill="#E8483B" />
-      <rect x={145} y={118} width={60} height={30} rx={8} fill="#F47A6E" />
-      {leg(100, swing, fur)}
-      {leg(250, -swing, fur)}
-      <g transform={`rotate(${headTilt} 310 130)`}>
-        <circle cx={282} cy={62} r={24} fill={fur} />
-        <circle cx={282} cy={62} r={12} fill={light} />
-        <circle cx={338} cy={58} r={24} fill={fur} />
-        <circle cx={338} cy={58} r={12} fill={light} />
-        <circle cx={312} cy={120} r={68} fill={fur} />
-        <ellipse cx={366} cy={140} rx={34} ry={26} fill={light} />
-        <ellipse cx={394} cy={130} rx={12} ry={9} fill="#2B1A10" />
-        <path d="M372 152 Q382 162 394 152" stroke="#2B1A10" strokeWidth={4} fill="none" strokeLinecap="round" />
-        <g transform={`translate(332 106) scale(1 ${blink})`}>
-          <circle r={9} fill="#2B1A10" />
-          <circle cx={3} cy={-3} r={3} fill="white" />
-        </g>
-        <circle cx={318} cy={150} r={12} fill="#FF8A8A" opacity={0.45} />
+    <g transform={`translate(0 ${bob})`}>
+      {/* 遠側手腳 */}
+      {limb(-12, -112, 50, 112, -swing, furDark, furDark)}
+      {limb(-5, -205, 36, 92, swing * 0.8, furDark, furDark)}
+      {/* 背包（背在後腰） */}
+      <line x1={38} y1={-222} x2={-58} y2={-108} stroke={leather} strokeWidth={13} strokeLinecap="round" />
+      <g transform={`rotate(${-swing * 0.15} -60 -110)`}>
+        <rect x={-108} y={-128} width={66} height={56} rx={12} fill={leather} />
+        <path d="M-108 -116 Q-108 -132 -92 -132 H-58 Q-42 -132 -42 -116 V-100 H-108 Z" fill="#8E5A2C" />
+        <circle cx={-75} cy={-104} r={6} fill="#C98A4B" />
       </g>
+      {/* 身體 */}
+      <ellipse cx={0} cy={-150} rx={70} ry={84} fill={fur} />
+      <ellipse cx={26} cy={-132} rx={40} ry={56} fill={cream} />
+      {/* 背心 */}
+      <path d="M-68 -205 Q-80 -130 -58 -84 L12 -84 Q-6 -140 22 -215 Q-25 -240 -68 -205 Z" fill={vest} />
+      <path d="M-58 -196 Q-68 -132 -50 -94 M2 -94 Q-12 -140 12 -205" stroke="#C9A26B" strokeWidth={3} strokeDasharray="8 7" fill="none" />
+      <circle cx={6} cy={-128} r={9} fill="#B97A45" />
+      <line x1={38} y1={-222} x2={-30} y2={-142} stroke={leather} strokeWidth={13} strokeLinecap="round" />
+      {/* 近側手腳 */}
+      {limb(14, -112, 54, 112, swing, fur, cream)}
+      {limb(-4, -205, 38, 94, -swing * 0.8, fur, fur)}
+      {/* 圍巾垂下的部分 */}
+      <g transform={`rotate(${scarf} 40 -215)`}>
+        <rect x={30} y={-222} width={34} height={72} rx={8} fill="#B8323A" />
+        {[0, 1, 2, 3, 4].map((k) => (
+          <rect key={k} x={32 + k * 7} y={-152} width={4} height={16} fill="#B8323A" />
+        ))}
+        <path d="M47 -178 q-11 -9 0 -24 q11 15 0 24 Z M47 -178 v7" fill="#F0B04A" stroke="#F0B04A" strokeWidth={2} />
+      </g>
+      {/* 頭 */}
+      <g transform={`rotate(${headTilt} 20 -240)`}>
+        <circle cx={-18} cy={-352} r={28} fill={fur} />
+        <circle cx={-18} cy={-352} r={15} fill="#C98A55" />
+        <circle cx={58} cy={-362} r={28} fill={fur} />
+        <circle cx={58} cy={-362} r={15} fill="#C98A55" />
+        <circle cx={28} cy={-292} r={80} fill={fur} />
+        <path d="M12 -368 q4 -22 14 -6 q6 -20 14 0 q8 -14 8 4" fill={fur} stroke={furDark} strokeWidth={3} />
+        <ellipse cx={84} cy={-264} rx={38} ry={30} fill={cream} />
+        <ellipse cx={112} cy={-280} rx={15} ry={11} fill="#3A2418" />
+        <circle cx={108} cy={-284} r={4} fill="white" opacity={0.7} />
+        <path d="M78 -258 Q96 -232 116 -256 Z" fill="#7A2E2E" />
+        <path d="M88 -248 Q98 -238 108 -248 Z" fill="#F08A8A" />
+        <path d="M44 -334 Q60 -346 78 -336" stroke="#5A3418" strokeWidth={6} fill="none" strokeLinecap="round" />
+        <g transform={`translate(62 -304) scale(1 ${blink})`}>
+          <ellipse rx={19} ry={22} fill="white" />
+          <circle cx={4} cy={2} r={14} fill="#6B3A18" />
+          <circle cx={5} cy={3} r={8} fill="#1E120A" />
+          <circle cx={9} cy={-4} r={5} fill="white" />
+        </g>
+        <circle cx={46} cy={-262} r={14} fill="#E8737A" opacity={0.4} />
+      </g>
+      <path d="M-40 -222 Q20 -196 80 -222 Q84 -208 78 -198 Q20 -174 -38 -200 Q-44 -210 -40 -222 Z" fill="#B8323A" />
+      <path d="M-30 -206 Q20 -186 72 -206" stroke="#9A2630" strokeWidth={3} fill="none" />
     </g>
   );
 };

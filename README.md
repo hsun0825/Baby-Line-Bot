@@ -12,6 +12,7 @@ npm run render   # 輸出 out/video.mp4
 npm run render:bear  # 小熊森林散步動畫 out/bear.mp4
 npm run render:baby  # 3 個月嬰兒感官影片（1 分鐘，含音樂）out/baby.mp4
 npm run render:school  # 小熊上學記（1 分鐘故事，含音樂）out/school.mp4
+npm run thumb:school   # 小熊上學記 YouTube 縮圖 out/school-thumbnail.png
 npm run still    # 輸出縮圖 out/thumbnail.png（可當 YouTube 縮圖）
 ```
 
@@ -31,3 +32,4 @@ npm run still    # 輸出縮圖 out/thumbnail.png（可當 YouTube 縮圖）
 - `characters.tsx`：小熊、小兔子、小鳥、小松鼠
 - `scenery.tsx`：樹、雲、小熊的家、森林學校、樹樁
 - `ForestSchool.tsx`：劇本。`MOVES` 是走路的時段，`CAPTIONS` 是旁白字幕，`FRIENDS` 是每個朋友出場的時間與台詞
+- `public/bear-hero.jpg`：小熊角色設定圖，用於片頭與縮圖
