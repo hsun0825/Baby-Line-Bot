@@ -9,6 +9,7 @@
     "render:baby": "node scripts/lullaby.mjs && remotion render src/index.ts BabySensory out/baby.mp4",
     "render:school": "node scripts/walk-song.mjs && remotion render src/index.ts ForestSchool out/school.mp4",
     "thumb:school": "remotion still src/index.ts SchoolThumbnail out/school-thumbnail.png",
+    "render:worm": "node scripts/worm-sfx.mjs && remotion render src/index.ts WormApple out/worm.mp4",
     "still": "remotion still src/index.ts Main out/thumbnail.png --frame=60"
   },
   "dependencies": {
