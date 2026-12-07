@@ -1,0 +1,20 @@
+{
+  "name": "baby-line-bot-video",
+  "private": true,
+  "description": "用 Remotion 製作 YouTube 影片（1920x1080, 30fps）",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts Main out/video.mp4",
+    "still": "remotion still src/index.ts Main out/thumbnail.png --frame=60"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  }
+}
