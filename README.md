@@ -1,4 +1,4 @@
-# 影片（Remotion）
+# Remotion 影片專案
 
 用 [Remotion](https://www.remotion.dev/) 以 React 程式碼製作 YouTube 影片。
 規格：1920×1080、30fps、H.264 mp4（YouTube 建議格式）。
@@ -6,7 +6,6 @@
 ## 使用方式
 
 ```bash
-cd video
 npm install
 npm run studio   # 開啟瀏覽器預覽、即時調整
 npm run render   # 輸出 out/video.mp4
