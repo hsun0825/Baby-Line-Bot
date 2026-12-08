@@ -14,6 +14,7 @@ npm run render:baby  # 3 個月嬰兒感官影片（1 分鐘，含音樂）out/b
 npm run render:school  # 小熊上學記（1 分鐘故事，含音樂）out/school.mp4
 npm run thumb:school   # 小熊上學記 YouTube 縮圖 out/school-thumbnail.png
 npm run render:worm    # 毛毛蟲吃蘋果（復古風，12 秒，含音效）out/worm.mp4
+npm run render:feast   # 毛毛蟲大胃王（1940 年代卡通風，15 秒）out/feast.mp4
 npm run still    # 輸出縮圖 out/thumbnail.png（可當 YouTube 縮圖）
 ```
 
