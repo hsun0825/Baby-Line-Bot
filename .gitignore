@@ -1,6 +1,5 @@
 node_modules/
 out/
-public/lullaby.wav
-public/walk-song.wav
-public/worm-sfx.wav
-public/worm2-audio.wav
+public/*.wav
+public/audio/
+src/generated/

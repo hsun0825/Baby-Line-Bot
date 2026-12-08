@@ -1,0 +1,25 @@
+# 毛毛蟲大胃王：發現大蘋果 → 龍捲風吃光 → 肚子脹成氣球 → 四腳朝天打嗝
+title: 毛毛蟲大胃王
+title_card:
+  subtitle: 一顆蘋果的故事
+  seconds: 3
+background: forest
+music: ragtime
+end: 15
+
+actors:
+  - { id: apple, type: apple, x: 620 }
+  - { id: worm, type: caterpillar, x: 1700, facing: left }
+
+timeline:
+  - { at: 0,    who: worm, do: walk, to: 1160, for: 2 }
+  - { at: 2.07, who: worm, do: surprised }
+  - { at: 2.8,  who: worm, do: lick }
+  - { at: 3.4,  who: worm, do: windup }
+  - { at: 4.27, who: worm, do: dash, to: 880 }
+  - { at: 4.67, who: worm, do: tornado, target: apple, for: 4.07 }
+  - { at: 9.07, who: worm, do: inflate, size: 165 }
+  - { at: 10.07, who: worm, do: wobble, for: 0.93 }
+  - { at: 11.0, who: worm, do: roll-back, distance: 230 }
+  - { at: 12.47, who: worm, do: rub-belly }
+  - { at: 13.0, who: worm, do: burp }

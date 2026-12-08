@@ -1,0 +1,38 @@
+# 小熊散步遇到好朋友
+title: 小熊去散步
+title_card:
+  subtitle: 草原上的早晨
+  seconds: 3
+background: meadow
+music: march
+end: 19
+
+actors:
+  - { id: flower1, type: flower, x: 330, color: "#E77A9A" }
+  - { id: flower2, type: flower, x: 1700, color: "#F2C230", scale: 0.8 }
+  - { id: stump, type: stump, x: 1320 }
+  - { id: bird, type: bird, x: 1320, y: -86 }
+  - { id: bear, type: bear, x: -200 }
+  - { id: worm, type: caterpillar, x: 1000, facing: left, scale: 0.8 }
+  - { id: rabbit, type: rabbit, x: 2150 }
+
+timeline:
+  - { at: 0,    who: bear, do: walk, to: 650, for: 4 }
+  - { at: 4.2,  who: bear, do: say, text: 早安，毛毛蟲！ }
+  - { at: 4.4,  who: worm, do: surprised }
+  - { at: 5.3,  who: worm, do: jump, height: 70, times: 2, for: 1 }
+  - { at: 6.4,  who: worm, do: say, text: 早安，小熊！ }
+  - { at: 8.6,  who: bird, do: say, text: 啾啾！, for: 1.2 }
+  - { at: 9.9,  who: bird, do: fly, to: 820, height: 380, for: 1.6 }
+  - { at: 10.0, who: rabbit, do: hop, to: 1500 }
+  - { at: 12.6, who: rabbit, do: say, text: 等等我～ }
+  - { at: 14.4, who: bear, do: say, text: 一起去散步吧！ }
+  - { at: 14.6, who: worm, do: jump, height: 50 }
+  - { at: 16.4, who: bear, do: walk, to: 2400, for: 3 }
+  - { at: 16.6, who: worm, do: walk, to: 2400, for: 3 }
+  - { at: 16.5, who: rabbit, do: hop, to: 2500, for: 3 }
+  - { at: 16.7, who: bird, do: fly, to: 2400, height: 380, for: 3, sfx: none }
+
+captions:
+  - [0.3, 3.8, 晴朗的早晨，小熊出門散步]
+  - [16.4, 18.6, 好朋友一起出發囉！]

@@ -1,0 +1,60 @@
+# ============================================================
+# 劇本範本：複製這個檔案，改名成 my-story.yaml（只能用英文、數字、-）
+# 然後執行：npm run render -- my-story
+# 檔名以 _ 開頭的檔案（像這個）不會被輸出
+# ============================================================
+
+title: 我的故事                # 片名（也會顯示在片頭字卡）
+title_card:                   # 片頭字卡；整段刪掉就沒有片頭
+  subtitle: 副標題
+  seconds: 3
+background: forest            # forest 森林 | meadow 草原 | night 夜晚 | paper 白紙
+music: ragtime                # ragtime 復古爵士 | lullaby 小星星 | march 兩隻老虎 | none 無
+music_volume: 1               # 音樂音量（0～1）
+end: 12                       # 片長（秒，不含片頭）；不寫就是「最後一個動作結束 + 2 秒」
+ground: 800                   # 地面高度（像素，畫面高 1080）
+
+style:                        # 全部可以省略
+  grain: 0.35                 # 底片顆粒 0～1
+  sepia: 0.1                  # 懷舊暖色 0～1
+  boil: true                  # 手繪線條抖動
+  scratches: true             # 刮痕與灰塵
+  iris_in: true               # 開場圓形打開
+  iris_out: true              # 結尾圓形收起
+
+# 角色：type 可用 caterpillar 毛毛蟲 | bear 小熊 | rabbit 兔子 | squirrel 松鼠 | bird 小鳥
+#       道具：apple 蘋果 | stump 樹樁 | flower 花（可加 color）
+# x：水平位置（0～1920，可超出畫面讓角色從外面走進來）
+# y：離地高度（負數往上，例如站在樹樁上的鳥 y: -86）
+# facing：left / right；scale：大小倍率
+actors:
+  - { id: hero, type: caterpillar, x: 1700, facing: left }
+  - { id: apple, type: apple, x: 620 }
+
+# 時間軸：at 開始秒數、who 角色 id、do 動作、for 持續秒數（可省略，用預設）
+#
+# 所有角色都會：
+#   walk（to: x）走到某處    jump（height, times）跳    say（text）說話
+#   turn 轉身    appear / disappear 出現 / 消失    shake 抖動    wait 等待
+#   face（eyes, mouth）換表情：
+#     eyes: normal | pop 暴凸 | squint 瞇眼 | closed 閉眼 | worried 擔心
+#     mouth: smile | tongue 吐舌 | grin 咧嘴 | o 張嘴 | bliss 陶醉
+# 毛毛蟲專用：
+#   surprised 嚇一跳   lick 舔嘴   windup 蓄力   dash（to: x）衝刺
+#   tornado（target: 蘋果 id）龍捲風吃掉   inflate（size）肚子脹大
+#   wobble 搖晃   roll-back（distance）往後滾成四腳朝天
+#   rub-belly 揉肚子   burp 打嗝
+# 兔子專用：hop（to: x）跳著走
+# 小鳥專用：fly（to: x, height）飛   land 降落
+#
+# 每個動作都有預設音效；加 sfx: none 可關掉，或指定：
+#   step hop boing slurp whistle-up zip crunch pop inflate wobble
+#   slide-down thud burp chirp ding tada
+timeline:
+  - { at: 0,   who: hero, do: walk, to: 1160 }
+  - { at: 2.2, who: hero, do: surprised }
+  - { at: 3,   who: hero, do: say, text: 好大的蘋果！ }
+
+# 字幕：[開始秒, 結束秒, 文字]
+captions:
+  - [0.5, 2, 森林裡的早晨]

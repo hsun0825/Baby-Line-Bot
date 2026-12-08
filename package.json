@@ -1,23 +1,21 @@
 {
-  "name": "baby-line-bot-video",
+  "name": "retro-cartoon-studio",
   "private": true,
-  "description": "用 Remotion 製作 YouTube 影片（1920x1080, 30fps）",
+  "description": "復古手繪風動畫：寫劇本檔就能出片（Remotion）",
   "scripts": {
-    "studio": "node scripts/lullaby.mjs && node scripts/walk-song.mjs && remotion studio",
-    "render": "remotion render src/index.ts Main out/video.mp4",
-    "render:bear": "remotion render src/index.ts BearWalk out/bear.mp4",
-    "render:baby": "node scripts/lullaby.mjs && remotion render src/index.ts BabySensory out/baby.mp4",
-    "render:school": "node scripts/walk-song.mjs && remotion render src/index.ts ForestSchool out/school.mp4",
-    "thumb:school": "remotion still src/index.ts SchoolThumbnail out/school-thumbnail.png",
-    "render:worm": "node scripts/worm-sfx.mjs && remotion render src/index.ts WormApple out/worm.mp4",
-    "render:feast": "node scripts/worm2-audio.mjs && remotion render src/index.ts WormFeast out/feast.mp4",
-    "still": "remotion still src/index.ts Main out/thumbnail.png --frame=60"
+    "new": "node scripts/new-story.mjs",
+    "build": "node scripts/build.mjs",
+    "studio": "node scripts/build.mjs && remotion studio",
+    "render": "node scripts/render.mjs",
+    "check": "node scripts/build.mjs && tsc -p .",
+    "legacy:audio": "node scripts/legacy/lullaby.mjs && node scripts/legacy/walk-song.mjs && node scripts/legacy/worm-sfx.mjs && node scripts/legacy/worm2-audio.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.549"
+    "remotion": "4.0.549",
+    "yaml": "2.9.1"
   },
   "devDependencies": {
     "@types/react": "19.3.3",
